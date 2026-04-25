@@ -1,0 +1,197 @@
+.courses-page { max-width: 1100px; margin: 0 auto; }
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+h1 { font-size: 1.8rem; font-weight: 700; }
+.subtitle { color: #94a3b8; font-size: 0.95rem; margin-top: 4px; }
+
+.btn-add {
+  background: #6366f1;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.2s;
+  font-size: 0.9rem;
+}
+
+.btn-add:hover { background: #4f46e5; }
+
+.add-form {
+  background: #1e293b;
+  border: 1px solid #6366f1;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.add-form h3 { font-size: 1rem; font-weight: 600; margin-bottom: 16px; color: #6366f1; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase; }
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #f1f5f9;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus { outline: none; border-color: #6366f1; }
+
+.error-msg {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.btn-submit {
+  background: #10b981;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+.btn-submit:hover { background: #059669; }
+
+.controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 240px;
+  padding: 11px 16px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #f1f5f9;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus { outline: none; border-color: #6366f1; }
+
+.sort-controls { display: flex; align-items: center; gap: 6px; }
+.sort-label { font-size: 0.8rem; color: #64748b; }
+
+.sort-btn {
+  padding: 7px 12px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.sort-btn:hover, .sort-btn.active { background: #334155; color: #f1f5f9; border-color: #6366f1; }
+
+.result-count { font-size: 0.8rem; color: #64748b; margin-bottom: 20px; }
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.course-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.course-card:hover { border-color: #6366f1; transform: translateY(-2px); }
+.course-card.enrolled { border-color: #10b981; }
+
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+
+.category-badge {
+  background: rgba(99,102,241,0.15);
+  color: #818cf8;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.enrolled-badge {
+  font-size: 0.7rem;
+  color: #10b981;
+  font-weight: 600;
+}
+
+.course-title { font-size: 1rem; font-weight: 700; line-height: 1.3; flex: 1; }
+
+.course-desc { font-size: 0.82rem; color: #94a3b8; line-height: 1.5; flex: 1; }
+
+.card-progress { display: flex; align-items: center; gap: 10px; }
+.prog-bar { flex: 1; height: 6px; background: #334155; border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; background: #10b981; border-radius: 3px; transition: width 0.3s; }
+.prog-text { font-size: 0.8rem; color: #10b981; font-weight: 600; min-width: 36px; text-align: right; }
+
+.btn-enroll {
+  margin-top: auto;
+  padding: 9px;
+  background: #6366f1;
+  color: white;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-enroll:hover:not(:disabled) { background: #4f46e5; }
+.btn-enroll:disabled { cursor: default; opacity: 0.7; }
+.btn-enroll.enrolled-btn { background: #1e3a2e; color: #10b981; }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.page-btn {
+  padding: 8px 14px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.page-btn:hover:not(:disabled) { background: #334155; color: #f1f5f9; }
+.page-btn:disabled { opacity: 0.4; cursor: default; }
+.page-btn.active-page { background: #6366f1; border-color: #6366f1; color: white; }

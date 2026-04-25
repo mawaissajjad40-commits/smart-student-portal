@@ -1,0 +1,23 @@
+<div class="app-wrapper">
+  <nav class="navbar" *ngIf="authService.isLoggedIn()">
+    <div class="nav-brand">
+      <span class="brand-icon">🎓</span>
+      <span class="brand-text">StudentPortal</span>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+        <span>📊</span> Dashboard
+      </a>
+      <a routerLink="/courses" routerLinkActive="active" class="nav-link">
+        <span>📚</span> Courses
+      </a>
+      <a routerLink="/profile" routerLinkActive="active" class="nav-link">
+        <span>👤</span> Profile
+      </a>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

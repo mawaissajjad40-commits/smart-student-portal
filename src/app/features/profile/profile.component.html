@@ -1,0 +1,55 @@
+<div class="profile-page">
+  <div class="profile-header">
+    <div class="avatar">{{ username.charAt(0).toUpperCase() }}</div>
+    <div class="profile-info">
+      <h1>{{ username | titlecase }}</h1>
+      <p class="role">🎓 Student — Computer Science</p>
+      <p class="login-time">Last login: {{ loginTime }}</p>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="pstat">
+      <div class="pstat-val">{{ enrolledCourses.length }}</div>
+      <div class="pstat-lbl">Courses Enrolled</div>
+    </div>
+    <div class="pstat">
+      <div class="pstat-val">{{ avgProgress }}%</div>
+      <div class="pstat-lbl">Avg. Progress</div>
+    </div>
+    <div class="pstat">
+      <div class="pstat-val">{{ enrolledCourses.length > 0 ? 'Active' : 'New' }}</div>
+      <div class="pstat-lbl">Status</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>My Enrolled Courses</h2>
+    <div class="enrolled-list" *ngIf="enrolledCourses.length; else noEnrolled">
+      <div class="enrolled-item" *ngFor="let course of enrolledCourses">
+        <div class="ei-name">{{ course.name }}</div>
+        <div class="ei-cat">{{ course.category }}</div>
+        <div class="ei-progress">
+          <div class="ep-bar">
+            <div class="ep-fill" [style.width.%]="course.progress"
+              [class.full]="course.progress === 100"></div>
+          </div>
+          <span [class.done]="course.progress === 100">
+            {{ course.progress === 100 ? '✓ Complete' : course.progress + '%' }}
+          </span>
+        </div>
+      </div>
+    </div>
+    <ng-template #noEnrolled>
+      <p class="empty-msg">No courses enrolled yet.</p>
+    </ng-template>
+  </div>
+
+  <div class="section info-section">
+    <h2>Account Info</h2>
+    <div class="info-row"><span>Name</span><strong>{{ username | titlecase }}</strong></div>
+    <div class="info-row"><span>Department</span><strong>Computer Science</strong></div>
+    <div class="info-row"><span>Student ID</span><strong>CS-2024-{{ username.length * 1234 }}</strong></div>
+    <div class="info-row"><span>Email</span><strong>{{ username.toLowerCase() }}&#64;university.edu</strong></div>
+  </div>
+</div>

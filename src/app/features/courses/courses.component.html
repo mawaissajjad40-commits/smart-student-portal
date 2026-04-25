@@ -1,0 +1,101 @@
+<div class="courses-page">
+  <div class="page-header">
+    <div>
+      <h1>All Courses</h1>
+      <p class="subtitle">Browse and enroll in available courses</p>
+    </div>
+    <button class="btn-add" (click)="showForm = !showForm">
+      {{ showForm ? '✕ Cancel' : '+ Add Course' }}
+    </button>
+  </div>
+
+  <!-- Add Course Form -->
+  <div class="add-form" *ngIf="showForm">
+    <h3>Add New Course</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Course Name *</label>
+        <input type="text" [(ngModel)]="newName" placeholder="e.g. Advanced CSS" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <input type="text" [(ngModel)]="newCategory" placeholder="e.g. Frontend" class="form-input" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <input type="text" [(ngModel)]="newDescription" placeholder="Brief description..." class="form-input" />
+    </div>
+    <div class="error-msg" *ngIf="formError">{{ formError }}</div>
+    <button class="btn-submit" (click)="submitCourse()">Add Course</button>
+  </div>
+
+  <!-- Search & Sort Controls -->
+  <div class="controls">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="🔍 Search courses by name or category..."
+      class="search-input"
+      (ngModelChange)="currentPage = 1"
+    />
+    <div class="sort-controls">
+      <span class="sort-label">Sort by:</span>
+      <button class="sort-btn" [class.active]="sortField === 'name'" (click)="toggleSort('name')">
+        Name {{ sortField === 'name' ? (sortDir === 'asc' ? '↑' : '↓') : '' }}
+      </button>
+      <button class="sort-btn" [class.active]="sortField === 'category'" (click)="toggleSort('category')">
+        Category {{ sortField === 'category' ? (sortDir === 'asc' ? '↑' : '↓') : '' }}
+      </button>
+      <button class="sort-btn" [class.active]="sortField === 'progress'" (click)="toggleSort('progress')">
+        Progress {{ sortField === 'progress' ? (sortDir === 'asc' ? '↑' : '↓') : '' }}
+      </button>
+    </div>
+  </div>
+
+  <p class="result-count">
+    Showing {{ pagedCourses.length }} of {{ filteredCourses.length }} courses
+  </p>
+
+  <!-- Course Grid -->
+  <div class="course-grid">
+    <div
+      class="course-card"
+      *ngFor="let course of pagedCourses | sortBy:sortField:sortDir"
+      [class.enrolled]="course.enrolled"
+    >
+      <div class="card-top">
+        <span class="category-badge">{{ course.category }}</span>
+        <span class="enrolled-badge" *ngIf="course.enrolled">✓ Enrolled</span>
+      </div>
+      <h3 class="course-title">{{ course.name }}</h3>
+      <p class="course-desc">{{ course.description }}</p>
+      <div class="card-progress" *ngIf="course.enrolled">
+        <div class="prog-bar">
+          <div class="prog-fill" [style.width.%]="course.progress"></div>
+        </div>
+        <span class="prog-text">{{ course.progress }}%</span>
+      </div>
+      <button
+        class="btn-enroll"
+        [class.enrolled-btn]="course.enrolled"
+        (click)="enroll(course)"
+        [disabled]="course.enrolled"
+      >
+        {{ course.enrolled ? '✓ Already Enrolled' : 'Enroll Now' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button class="page-btn" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">‹ Prev</button>
+    <button
+      class="page-btn"
+      *ngFor="let p of pages"
+      [class.active-page]="p === currentPage"
+      (click)="goToPage(p)"
+    >{{ p }}</button>
+    <button class="page-btn" (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next ›</button>
+  </div>
+</div>

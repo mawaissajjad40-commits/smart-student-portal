@@ -1,0 +1,34 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo">🎓</div>
+      <h1>Student Portal</h1>
+      <p>Sign in to access your courses</p>
+    </div>
+    <div class="login-form">
+      <div class="form-group">
+        <label>Username</label>
+        <input
+          type="text"
+          [(ngModel)]="username"
+          placeholder="Enter your username"
+          class="form-input"
+          (keyup.enter)="login()"
+        />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          class="form-input"
+          (keyup.enter)="login()"
+        />
+      </div>
+      <div class="error-msg" *ngIf="error">{{ error }}</div>
+      <button class="btn-login" (click)="login()">Sign In</button>
+      <p class="hint">💡 Enter any username & password to login</p>
+    </div>
+  </div>
+</div>

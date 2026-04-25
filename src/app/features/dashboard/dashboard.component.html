@@ -1,0 +1,67 @@
+<div class="dashboard">
+  <div class="page-header">
+    <div>
+      <h1>Welcome back, <span class="accent">{{ username | titlecase }}</span> 👋</h1>
+      <p class="subtitle">Here's your learning progress at a glance</p>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📚</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ enrolledCourses.length }}</div>
+        <div class="stat-label">Enrolled Courses</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📈</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ avgProgress }}%</div>
+        <div class="stat-label">Average Progress</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ completedCount }}</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ courses.length }}</div>
+        <div class="stat-label">Total Available</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>My Courses</h2>
+    <div class="course-list" *ngIf="enrolledCourses.length; else empty">
+      <div class="course-row" *ngFor="let course of enrolledCourses | sortBy:'name'">
+        <div class="course-info">
+          <span class="course-name">{{ course.name | uppercase }}</span>
+          <span class="course-cat">{{ course.category }}</span>
+        </div>
+        <div class="progress-area">
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="course.progress"
+              [class.done]="course.progress === 100"></div>
+          </div>
+          <span class="progress-pct">{{ course.progress }}%</span>
+        </div>
+        <div class="progress-control">
+          <input type="range" min="0" max="100" step="5"
+            [value]="course.progress"
+            (change)="updateProgress(course, $any($event.target).value)"
+            class="range-input" />
+        </div>
+      </div>
+    </div>
+    <ng-template #empty>
+      <p class="empty-msg">No courses enrolled yet. <a routerLink="/courses">Browse courses →</a></p>
+    </ng-template>
+  </div>
+</div>
